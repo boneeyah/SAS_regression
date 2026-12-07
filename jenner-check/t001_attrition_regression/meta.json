@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_attrition_regression",
+  "source_file": "regression.sas",
+  "source_blob_sha": "ad0dca6335ba918edc3670479d7a9372452c074d",
+  "source_commit": "c0afadcb8bf4daa7be0dd7b1f023ba14742b8d98",
+  "notes": "Attrition plots, backward logistic and GLM from regression.sas (lines 18-95 unchanged); autoexec supplies 90 sample rows in place of CaseStudy2-data.csv and PROC IMPORT / web_* macros are omitted"
+}

@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-07T07:32:44.279474Z",
+  "_captured_run_id": "r_60fc5d3ae53c462dabb4fb0a79e6aeb2",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Output dataset WORK.TEMP written with 90 observations.",
+    "NOTE: OUTROC dataset WORK.ROCDATA written with 452 points.",
+    "NOTE: PROC GLM data=WORK.ATTRITION"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

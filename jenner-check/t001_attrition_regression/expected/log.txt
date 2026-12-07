@@ -1,0 +1,146 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample rows standing in for CaseStudy2-data.csv (illustrative values) */
+4          data work.import;
+5          infile datalines dsd dlm=' ' truncover;
+6          length Attrition $24 OverTime $24 MaritalStatus $24 JobRole $24 Over18 $24 BusinessTravel $24 Department $24 Gender $24;
+7          input ID Attrition :$24. TotalWorkingYears MonthlyIncome OverTime :$24. MaritalStatus :$24. JobRole :$24. YearsAtCompany DistanceFromHome EmployeeCount EmployeeNumber Over18 :$24. StandardHours BusinessTravel :$24. Department :$24. Gender :$24. JobInvolvement JobLevel JobSatisfaction MonthlyRate NumCompaniesWorked PercentSalaryHike PerformanceRating RelationshipSatisfaction StockOptionLevel TrainingTimesLastYear WorkLifeBalance YearsInCurrentRole YearsSinceLastPromotion YearsWithCurrManager HourlyRate;
+8          datalines;
+99         ;
+100        run;
+NOTE: DATA WORK.IMPORT
+
+NOTE: Processing inline DATALINES (90 lines)
+
+NOTE: The data set WORK.IMPORT has 90 observations and 31 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+101
+102        PROC CONTENTS DATA=WORK.IMPORT; RUN;
+NOTE: PROC CONTENTS data=WORK.IMPORT
+
+103
+104        /* Create categorical variables for finding group patterns */
+105
+106        data attrition;
+107        set work.import;
+108        length WorkYears $5;
+109        length IncomeGroup $9;
+110        if TotalWorkingYears <1 then WorkYears = '<1'; else
+111        if TotalWorkingYears <3 then WorkYears = '1-3'; else
+112        if TotalWorkingYears <5 then WorkYears = '3-5'; else
+113        if TotalWorkingYears <7 then WorkYears = '5-7'; else
+114        if TotalWorkingYears <10 then WorkYears = '7-10'; else
+115        if TotalWorkingYears <15 then WorkYears = '10-15'; else
+116        if TotalWorkingYears <20 then WorkYears = '15-20'; else
+117        if TotalWorkingYears <30 then WorkYears = '20-30'; else
+118        if TotalWorkingYears >=30 then WorkYears = '>30';
+119        if MonthlyIncome <2000 then IncomeGroup = '1k-2k'; else
+120        if MonthlyIncome <3000 then IncomeGroup = '2k-3k'; else
+121        if MonthlyIncome <5000 then IncomeGroup = '3k-5k'; else
+122        if MonthlyIncome <7500 then IncomeGroup = '5k-7.5k'; else
+123        if MonthlyIncome <10000 then IncomeGroup = '7.5k-10k'; else
+124        if MonthlyIncome <12500 then IncomeGroup = '10k-12.5k'; else
+125        if MonthlyIncome <15000 then IncomeGroup = '12.5k-15k'; else
+126        if MonthlyIncome <17500 then IncomeGroup = '15k-17.5k'; else
+127        if MonthlyIncome >=17500 then IncomeGroup = '>17.5k';
+128        run;
+NOTE: DATA WORK.ATTRITION
+
+
+NOTE: There were 90 observations read from the data set WORK.IMPORT.
+NOTE: The data set WORK.ATTRITION has 90 observations and 33 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+129
+130        /* sort by total working years for plot */
+131        proc sort data=attrition;
+132        by TotalWorkingYears;
+133        run;
+NOTE: PROC SORT data=WORK.ATTRITION
+
+NOTE: There were 90 observations read from the data set WORK.ATTRITION.
+NOTE: The data set WORK.ATTRITION has 90 observations and 33 variables.
+NOTE: PROC SORT statement used.
+134        title 'Attrition Rate for Total Working Years Groups';
+135        proc sgplot data = attrition pctlevel=group;
+136        vbar WorkYears/ group=Attrition stat=pct seglabel  grouporder=descending;
+137        xaxis discreteorder=data;
+138        run;
+NOTE: PROC SGPLOT data=WORK.ATTRITION
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+139
+140        proc sort data = attrition;
+141        by MonthlyIncome;
+142        run;
+NOTE: PROC SORT data=WORK.ATTRITION
+
+NOTE: There were 90 observations read from the data set WORK.ATTRITION.
+NOTE: The data set WORK.ATTRITION has 90 observations and 33 variables.
+NOTE: PROC SORT statement used.
+143        title 'Attrition Rate for Monthly Income Groups';
+144        proc sgplot data= attrition pctlevel=group;
+145        vbar IncomeGroup/group=Attrition stat =pct seglabel grouporder=descending;
+146        xaxis discreteorder=data;
+147        run;
+NOTE: PROC SGPLOT data=WORK.ATTRITION
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+148
+149        title 'Attrition Rate for Overtime';
+150        proc sgplot data=attrition pctlevel=group;
+151        vbar Overtime/group=Attrition stat=pct seglabel grouporder=descending;
+152        run;
+NOTE: PROC SGPLOT data=WORK.ATTRITION
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+153
+154        /* drop variables */
+155        data attrition(drop= ID employeecount employeenumber over18 standardhours);
+156        set attrition;
+157        run;
+NOTE: DATA WORK.ATTRITION
+
+
+NOTE: There were 90 observations read from the data set WORK.ATTRITION.
+NOTE: The data set WORK.ATTRITION has 90 observations and 28 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+158
+159        /* fit a logistic regression model to classify attrition*/
+160        proc logistic data=attrition;
+161        class Attrition OverTime MaritalStatus JobRole;
+162        model Attrition = MonthlyIncome TotalWorkingYears Overtime MaritalStatus JobRole YearsatCompany Distancefromhome/
+163        selection=backward expb stb lackfit ctable pprob=(.80 to .90 by .01) outroc=rocdata;
+164        output out =  temp p=new;
+165        store attrition_logistic;
+166        run;
+NOTE: PROC LOGISTIC data=WORK.ATTRITION
+
+NOTE: Output dataset WORK.TEMP written with 90 observations.
+NOTE: OUTROC dataset WORK.ROCDATA written with 452 points.
+NOTE: ODS plot written: ./ods_output/logistic_rocoverlay.svg
+NOTE: ODS plot written: ./ods_output/logistic_roccurve.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+167
+168        /* linear regression model to predict salary */
+169        proc glm data=attrition plots=all;
+170        class _char_;
+171        model MonthlyIncome = BusinessTravel Department Gender JobInvolvement
+172        JobLevel JobRole JobSatisfaction MaritalStatus MonthlyRate NumCompaniesWorked Overtime PercentSalaryHike PerformanceRating
+173        RelationshipSatisfaction stockoptionlevel trainingtimeslastyear worklifebalance yearsatcompany yearsincurrentrole yearssincelastpromotion
+174        yearswithcurrmanager monthlyrate*maritalstatus distancefromhome HourlyRate MonthlyRate*joblevel Overtime*yearsatcompany workyears
+175        yearsincurrentrole*jobinvolvement yearswithcurrmanager*jobsatisfaction Attrition/ clparm;
+176        run;
+NOTE: PROC GLM data=WORK.ATTRITION
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+NOTE: ODS plot written: ./ods_output/glm_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/glm_residualplots.svg
+NOTE: ODS plot written: ./ods_output/glm_residualplots1.svg

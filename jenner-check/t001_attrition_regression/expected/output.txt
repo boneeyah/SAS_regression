@@ -1,0 +1,454 @@
+                                                   The Jenner System                07:32 Monday, December 7, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.IMPORT            Observations          90
+                          Member Type          DATA                   Variables             31
+                          Engine               PARQUET                Indexes               0
+                          Created              12/07/2026 07:32:34    Deleted Observations  0
+                          Last Modified        12/07/2026 07:32:34    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Filename           /tmp/work/r_60fc5d3ae53c462dabb4fb0a79e6aeb2/work/5f6d0058-ae2e-477d-9d1f-bfcf4cb73152/import.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867330
+Access Permission  rw-r--r--
+File Size (bytes)  24280
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                      #    Variable                    Type    Len
+
+                                      1    Attrition                   Char     24
+                                      6    BusinessTravel              Char     24
+                                      7    Department                  Char     24
+                                     13    DistanceFromHome            Num       8
+                                     14    EmployeeCount               Num       8
+                                     15    EmployeeNumber              Num       8
+                                      8    Gender                      Char     24
+                                     31    HourlyRate                  Num       8
+                                      9    ID                          Num       8
+                                     17    JobInvolvement              Num       8
+                                     18    JobLevel                    Num       8
+                                      4    JobRole                     Char     24
+                                     19    JobSatisfaction             Num       8
+                                      3    MaritalStatus               Char     24
+                                     11    MonthlyIncome               Num       8
+                                     20    MonthlyRate                 Num       8
+                                     21    NumCompaniesWorked          Num       8
+                                      5    Over18                      Char     24
+                                      2    OverTime                    Char     24
+                                     22    PercentSalaryHike           Num       8
+                                     23    PerformanceRating           Num       8
+                                     24    RelationshipSatisfaction    Num       8
+                                     16    StandardHours               Num       8
+                                     25    StockOptionLevel            Num       8
+                                     10    TotalWorkingYears           Num       8
+                                     26    TrainingTimesLastYear       Num       8
+                                     27    WorkLifeBalance             Num       8
+                                     12    YearsAtCompany              Num       8
+                                     28    YearsInCurrentRole          Num       8
+                                     29    YearsSinceLastPromotion     Num       8
+                                     30    YearsWithCurrManager        Num       8
+
+                                              Attrition Rate for Overtime           07:32 Monday, December 7, 2026     2
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.ATTRITION  
+                                      Response Variable          Attrition       
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        90
+                                         Number of Observations Used        90
+
+                                                   Response Profile             
+                                         Probability modeled is Attrition='No'  
+
+                                       Ordered Value  Attrition  Total Frequency
+                                       -------------  ---------  ---------------
+                                                   1  No                      70
+                                                   2  Yes                     20
+
+                                                Class Level Information                           
+
+                                                                       Design Variables
+                      Class          Value                                                        
+                      -------------  ---------------------  --------  --------  --------  --------
+                      Attrition      No                            1                              
+                                     Yes                          -1                              
+                      OverTime       No                            1                              
+                                     Yes                          -1                              
+                      MaritalStatus  Divorced                      1         0                    
+                                     Married                       0         1                    
+                                     Single                       -1        -1                    
+                      JobRole        Laboratory_Technician         1         0         0         0
+                                     Manager                       0         1         0         0
+                                     Research_Scientist            0         0         1         0
+                                     Sales_Executive               0         0         0         1
+                                     Sales_Representative         -1        -1        -1        -1
+
+                                            Backward Elimination Procedure       
+
+                                      Step 0. The following effects were entered:
+
+    Intercept  MonthlyIncome  TotalWorkingYears  OverTime  MaritalStatus  JobRole  YearsAtCompany  DistanceFromHome
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                97.347                    88.451
+                                  SC                 99.847                   118.449
+                                  -2 Log L           95.347                    64.451
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     30.8963        11      0.0011
+                                   Score                26.1287        11      0.0062
+                                   Wald                 17.4920        11      0.0941
+
+                                        Step 1. Effect MonthlyIncome is removed:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                97.347                    86.466
+                                  SC                 99.847                   113.964
+                                  -2 Log L           95.347                    64.466
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     30.8811        10      0.0006
+                                   Score                26.1034        10      0.0036
+                                   Wald                 17.4973        10      0.0641
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                0.0152         1      0.9020
+
+                                      Step 2. Effect DistanceFromHome is removed:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                97.347                    84.608
+                                  SC                 99.847                   109.606
+                                  -2 Log L           95.347                    64.608
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     30.7392         9      0.0003
+                                   Score                26.0694         9      0.0020
+                                   Wald                 17.4303         9      0.0424
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                0.1561         2      0.9249
+
+                                      Step 3. Effect TotalWorkingYears is removed:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                97.347                    82.871
+                                  SC                 99.847                   105.369
+                                  -2 Log L           95.347                    64.871
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     30.4762         8      0.0002
+                                   Score                25.9121         8      0.0011
+                                   Wald                 17.5471         8      0.0249
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                0.4146         3      0.9372
+
+                                           Step 4. Effect JobRole is removed:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                97.347                    81.851
+                                  SC                 99.847                    94.350
+                                  -2 Log L           95.347                    71.851
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     23.4966         4      0.0001
+                                   Score                21.0247         4      0.0003
+                                   Wald                 15.9661         4      0.0031
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                7.2635         7      0.4020
+
+                                        Step 5. Effect MaritalStatus is removed:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                97.347                    81.323
+                                  SC                 99.847                    88.823
+                                  -2 Log L           95.347                    75.323
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     20.0238         2      <.0001
+                                   Score                17.9835         2      0.0001
+                                   Wald                 14.4394         2      0.0007
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                9.8728         9      0.3609
+
+               NOTE: No (additional) effects met the 0.05 significance level for removal from the model.
+
+                                            Summary of Backward Elimination                       
+
+                                    Effect
+                         Step  Removed                  DF  Number In  Wald Chi-Square  Pr > ChiSq
+                     --------  -----------------  --------  ---------  ---------------  ----------
+                            1  MonthlyIncome             1          6           0.0152      0.9020
+                            2  DistanceFromHome          1          5           0.1406      0.7076
+                            3  TotalWorkingYears         1          4           0.2618      0.6089
+                            4  JobRole                   4          3           5.8347      0.2118
+                            5  MaritalStatus             2          2           3.0609      0.2164
+
+                                                   Variables Selected
+
+                                                   Variable      
+                                                   --------------
+                                                   OverTime      
+                                                   YearsAtCompany
+
+                                              Type 3 Analysis of Effects              
+
+                                 Effect                DF  Wald Chi-Square  Pr > ChiSq
+                                 --------------  --------  ---------------  ----------
+                                 OverTime               1          13.1293      0.0003
+                                 YearsAtCompany         1           4.7931      0.0286
+
+                                         Analysis of Maximum Likelihood Estimates                                         
+
+Parameter                       DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Standardized Estimate  Exp(Est)
+--------------  --------  --------  --------  --------------  ---------------  ----------  ---------------------  --------
+Intercept                        1    0.7299          0.4790           2.3216      0.1276                      .     2.075
+OverTime        No               1    1.3025          0.3595          13.1293      0.0003                 0.7219     3.678
+YearsAtCompany                   1    0.1223          0.0559           4.7931      0.0286                 0.3966     1.130
+
+                                                  Odds Ratio Estimates                     
+
+                                                                 95% Wald Confidence Limits
+                             Effect              Point Estimate                            
+                             ------------------  --------------  ------------  ------------
+                             OverTime No vs Yes          13.531         3.307        55.372
+                             YearsAtCompany               1.130         1.013         1.261
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      79.7  Somers' D     0.618
+                             Percent Discordant      17.9  Gamma         0.633
+                             Percent Tied             2.4  Tau-a         0.216
+                             Pairs                   1400  c             0.809
+
+                                       Partition for the Hosmer and Lemeshow Test        
+
+                                                     Attrition = No     Attrition = Yes
+                                  Group     Total  Observed  Expected  Observed  Expected
+                               --------  --------  --------  --------  --------  --------
+                                      1        10         5      4.04         5      5.96
+                                      2         9         4      4.71         5      4.29
+                                      3        10         6      6.32         4      3.68
+                                      4        10         7      7.69         3      2.31
+                                      5         8         8      6.89         0      1.11
+                                      6         9         7      8.11         2      0.89
+                                      7        12        11     11.05         1      0.95
+                                      8         9         9      8.50         0      0.50
+                                      9        13        13     12.69         0      0.31
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square        DF  Pr > ChiSq
+                                        ----------  --------  ----------
+                                            4.5820         7      0.7108
+
+                                Classification Table
+
+ Prob              Correct                Incorrect                  Percentages
+Level     Event   Non-Event    Event    Non-Event    Correct  Sensitivity  Specificity   Pos Pred   Neg Pred
+-----     -----   ---------    -----    ---------    -------  -----------  -----------  ---------  ---------
+0.800        48          15        5           22       70.0         68.6         75.0       90.6       40.5
+0.810        46          15        5           24       67.8         65.7         75.0       90.2       38.5
+0.820        46          15        5           24       67.8         65.7         75.0       90.2       38.5
+0.830        46          15        5           24       67.8         65.7         75.0       90.2       38.5
+0.840        46          17        3           24       70.0         65.7         85.0       93.9       41.5
+0.850        46          17        3           24       70.0         65.7         85.0       93.9       41.5
+0.860        43          17        3           27       66.7         61.4         85.0       93.5       38.6
+0.870        43          17        3           27       66.7         61.4         85.0       93.5       38.6
+0.880        40          17        3           30       63.3         57.1         85.0       93.0       36.2
+0.890        40          17        3           30       63.3         57.1         85.0       93.0       36.2
+0.900        35          17        3           35       57.8         50.0         85.0       92.1       32.7
+
+                                              Attrition Rate for Overtime           07:32 Monday, December 7, 2026     3
+
+                                                   The GLM Procedure
+                                                Class Level Information                                            
+
+    Class             Levels  Values                                                                               
+    --------------  --------  -------------------------------------------------------------------------------------
+    Attrition              2  No Yes                                                                               
+    OverTime               2  No Yes                                                                               
+    MaritalStatus          3  Divorced Married Single                                                              
+    JobRole                5  Laboratory_Technician Manager Research_Scientist Sales_Executive Sales_Representative
+    BusinessTravel         3  Non-Travel Travel_Frequently Travel_Rarely                                           
+    Department             3  Human_Resources Research_and_Development Sales                                       
+    Gender                 2  Female Male                                                                          
+    WorkYears              9  1-3 10-15 15-20 20-30 3-5 5-7 7-10 <1 >30                                            
+    IncomeGroup            9  10k-12.5k 12.5k-15k 15k-17.5k 1k-2k 2k-3k 3k-5k 5k-7.5k 7.5k-10k >17.5k              
+
+                                         Number of Observations Read        90
+                                         Number of Observations Used        90
+
+                                                   The GLM Procedure
+                                           Dependent Variable: MonthlyIncome                     
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                  44      1289993753     29318040      1.23    0.2440
+                       Error                  45      1070617331     23791496                    
+                       Corrected Total        89      2360611084                                 
+
+                                   R-Square  Coeff Var  Root MSE  MonthlyIncome Mean
+                                   --------  ---------  --------  ------------------
+                                   0.546466   44.86426  4877.653            10872.02
+
+              Source                                      DF    Type I SS  Mean Square   F Value    Pr > F
+              ------------------------------------  --------  -----------  -----------  --------  --------
+              BusinessTravel                               2   15013060.1    7506530.1      0.32    0.7310
+              Department                                   2   36600847.7   18300423.9      0.77    0.4694
+              Gender                                       1   34563015.2   34563015.2      1.45    0.2344
+              JobInvolvement                               1     360796.2     360796.2      0.02    0.9025
+              JobLevel                                     1   13867271.5   13867271.5      0.58    0.4492
+              JobRole                                      4  137319996.9   34329999.2      1.44    0.2355
+              JobSatisfaction                              1  154424549.3  154424549.3      6.49    0.0143
+              MaritalStatus                                2  110415232.2   55207616.1      2.32    0.1099
+              MonthlyRate                                  1    8911239.8    8911239.8      0.37    0.5436
+              NumCompaniesWorked                           1    6038734.6    6038734.6      0.25    0.6169
+              OverTime                                     1   18787829.9   18787829.9      0.79    0.3789
+              PercentSalaryHike                            1   56418423.3   56418423.3      2.37    0.1306
+              PerformanceRating                            1   61932718.1   61932718.1      2.60    0.1136
+              RelationshipSatisfaction                     1    8512437.7    8512437.7      0.36    0.5527
+              StockOptionLevel                             1    6161488.4    6161488.4      0.26    0.6133
+              TrainingTimesLastYear                        1     366120.6     366120.6      0.02    0.9018
+              WorkLifeBalance                              1     918431.8     918431.8      0.04    0.8451
+              YearsAtCompany                               1    8793965.6    8793965.6      0.37    0.5463
+              YearsInCurrentRole                           1    4386970.8    4386970.8      0.18    0.6697
+              YearsSinceLastPromotion                      1   52024818.2   52024818.2      2.19    0.1462
+              YearsWithCurrManager                         1   16024565.2   16024565.2      0.67    0.4161
+              MonthlyRate*MaritalStatus                    2  122607205.5   61303602.8      2.58    0.0872
+              DistanceFromHome                             1   13234253.0   13234253.0      0.56    0.4596
+              HourlyRate                                   1    2879707.4    2879707.4      0.12    0.7295
+              MonthlyRate*JobLevel                         1   80591779.0   80591779.0      3.39    0.0723
+              OverTime*YearsAtCompany                      1  146596923.0  146596923.0      6.16    0.0169
+              WorkYears                                    8  146669069.2   18333633.7      0.77    0.6302
+              YearsInCurrentRole*JobInvolvement            1      37509.4      37509.4      0.00    0.9685
+              YearsWithCurrManager*JobSatisfaction         1   23988062.7   23988062.7      1.01    0.3207
+              Attrition                                    1    1546730.5    1546730.5      0.07    0.7999
+
+              Source                                      DF  Type III SS  Mean Square   F Value    Pr > F
+              ------------------------------------  --------  -----------  -----------  --------  --------
+              BusinessTravel                               2   21521598.7   10760799.4      0.45    0.6390
+              Department                                   2   67711975.7   33855987.9      1.42    0.2516
+              Gender                                       1   64094934.1   64094934.1      2.69    0.1077
+              JobInvolvement                               1    8238641.0    8238641.0      0.35    0.5592
+              JobLevel                                     1   14791499.4   14791499.4      0.62    0.4345
+              JobRole                                      4  180081031.7   45020257.9      1.89    0.1283
+              JobSatisfaction                              1   59829992.1   59829992.1      2.51    0.1198
+              MaritalStatus                                2  166775172.2   83387586.1      3.50    0.0385
+              MonthlyRate                                  1   55781169.7   55781169.7      2.34    0.1327
+              NumCompaniesWorked                           1     910069.7     910069.7      0.04    0.8458
+              OverTime                                     1  101351873.9  101351873.9      4.26    0.0448
+              PercentSalaryHike                            1   86531086.2   86531086.2      3.64    0.0629
+              PerformanceRating                            1    4237634.0    4237634.0      0.18    0.6750
+              RelationshipSatisfaction                     1   34259037.6   34259037.6      1.44    0.2364
+              StockOptionLevel                             1    1349683.1    1349683.1      0.06    0.8128
+              TrainingTimesLastYear                        1    2956741.8    2956741.8      0.12    0.7261
+              WorkLifeBalance                              1    4359327.2    4359327.2      0.18    0.6707
+              YearsAtCompany                               1    7057284.3    7057284.3      0.30    0.5887
+              YearsInCurrentRole                           1    4653826.7    4653826.7      0.20    0.6604
+              YearsSinceLastPromotion                      1   11114592.4   11114592.4      0.47    0.4978
+              YearsWithCurrManager                         1    8653976.7    8653976.7      0.36    0.5495
+              MonthlyRate*MaritalStatus                    2   97338796.0   48669398.0      2.05    0.1411
+              DistanceFromHome                             1   38870114.6   38870114.6      1.63    0.2077
+              HourlyRate                                   1     983967.1     983967.1      0.04    0.8398
+              MonthlyRate*JobLevel                         1   74729964.7   74729964.7      3.14    0.0831
+              OverTime*YearsAtCompany                      1  143669644.1  143669644.1      6.04    0.0179
+              WorkYears                                    8  167459128.3   20932391.0      0.88    0.5407
+              YearsInCurrentRole*JobInvolvement            1    1389214.0    1389214.0      0.06    0.8102
+              YearsWithCurrManager*JobSatisfaction         1   25212640.2   25212640.2      1.06    0.3088
+              Attrition                                    1    1546730.5    1546730.5      0.07    0.7999
+
